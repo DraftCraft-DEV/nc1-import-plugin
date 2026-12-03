@@ -1,5 +1,7 @@
 # NC1 (DSTV) Importer
 
+![A DSTV NC file opened in SolidCraft with the NC1 (DSTV) Importer: the plate appears with its holes, slots, cut-out and rounded corners, turns, and is shown from the top](docs/images/import.gif)
+
 Opens DSTV NC files (`.nc1`, `.nc`) in SolidCraft as editable steel plates. DSTV NC (NC1) is the file steel fabricators' saws, drills, punches and
 plasma or oxy-fuel cutters read: one plate or one rolled profile with its holes, contours and
 markings, as a detailing program writes it.

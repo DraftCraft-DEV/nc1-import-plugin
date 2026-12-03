@@ -13,6 +13,16 @@ give an NC1 → design → NC1 round trip.
 It uses only SolidCraft's public plugin interface (`formats@0.2`), runs in SolidCraft's sandbox with no
 network and no file access of its own, and needs SolidCraft 0.54.0 or later.
 
+## In SolidCraft
+
+![A DSTV plate opened in SolidCraft: an editable sketch and extrude with its hole, round cut-out, slot and rounded corner](docs/images/imported.png)
+
+*A DSTV plate opened in SolidCraft: an editable sketch and extrude with its hole, round cut-out, slot and rounded corner*
+
+![The same plate from the top](docs/images/imported-top.png)
+
+*The same plate from the top*
+
 ## Install
 
 1. Download `nc1-importer.zip` from the [latest release](https://github.com/DraftCraft-DEV/nc1-import-plugin/releases/latest).

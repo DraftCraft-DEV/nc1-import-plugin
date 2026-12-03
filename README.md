@@ -13,15 +13,46 @@ give an NC1 → design → NC1 round trip.
 It uses only SolidCraft's public plugin interface (`formats@0.2`), runs in SolidCraft's sandbox with no
 network and no file access of its own, and needs SolidCraft 0.54.0 or later.
 
-## In SolidCraft
+## Walkthrough
 
-![A DSTV plate opened in SolidCraft: an editable sketch and extrude with its hole, round cut-out, slot and rounded corner](docs/images/imported.png)
+A round trip in SolidCraft 0.54.1 with both plugins: a made-up 600 × 400 × 20 mm base plate in, the same plate out.
+This plugin does the **Import** steps; its partner, the [NC1 (DSTV) Exporter](https://github.com/DraftCraft-DEV/nc1-export-plugin), does the **Export** steps.
 
-*A DSTV plate opened in SolidCraft: an editable sketch and extrude with its hole, round cut-out, slot and rounded corner*
+### Import 1
 
-![The same plate from the top](docs/images/imported-top.png)
+![Import 1: The plugins add a Plugins group to the Model tab: DSTV NC files opens, DSTV NC (NC1) exports.](docs/images/import-1.png)
 
-*The same plate from the top*
+The plugins add a **Plugins** group to the Model tab: **DSTV NC files** opens, **DSTV NC (NC1)** exports.
+
+### Import 2
+
+![Import 2: DSTV NC files asks for an optional thickness (the file's own is used when left empty), then Choose File….](docs/images/import-2.png)
+
+**DSTV NC files** asks for an optional thickness (the file's own is used when left empty), then **Choose File…**.
+
+### Import 3
+
+![Import 3: The file opens as an editable plate, named by its piece mark (BP-1): a sketch and an extrude with 8 holes, 2 slots, a round cut-out and R40 corners.](docs/images/import-3.png)
+
+The file opens as an editable plate, named by its piece mark (BP-1): a sketch and an extrude with 8 holes, 2 slots, a round cut-out and R40 corners.
+
+### Import 4
+
+![Import 4: From the top: every hole, slot and arc is where the NC1 file puts it.](docs/images/import-4.png)
+
+From the top: every hole, slot and arc is where the NC1 file puts it.
+
+### Export 1
+
+![Export 1: DSTV NC (NC1) writes the open plate back as an NC1 file; Export… picks where.](docs/images/export-1.png)
+
+**DSTV NC (NC1)** writes the open plate back as an NC1 file; **Export…** picks where.
+
+### Export 2
+
+![Export 2: The exported BP-1.nc1 opened again in a new tab: the same plate. The file keeps the original's header, holes, slots, outline and cut-out.](docs/images/export-2.png)
+
+The exported `BP-1.nc1` opened again in a new tab: the same plate. The file keeps the original's header, holes, slots, outline and cut-out.
 
 ## Install
 

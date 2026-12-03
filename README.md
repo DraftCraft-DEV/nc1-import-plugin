@@ -4,9 +4,9 @@ Opens DSTV NC files (`.nc1`, `.nc`) in SolidCraft as editable steel plates. DSTV
 plasma or oxy-fuel cutters read: one plate or one rolled profile with its holes, contours and
 markings, as a detailing program writes it.
 
-This is a plugin for [SolidCraft](https://github.com/tangency-labs/solidcraft), the open-source
-parametric CAD app. It is made by [DraftCraft Engineering Ventures](https://github.com/DraftCraft-DEV) and is not
-part of SolidCraft or made by its maintainers. Its partner, the
+This is a plugin for [SolidCraft](https://github.com/tangency-labs/solidcraft) by Tangency Labs, the open-source
+parametric CAD app. It is made by [DraftCraft Engineering Ventures {D.E.V.}](https://github.com/DraftCraft-DEV) and is not
+part of SolidCraft or made by Tangency Labs. Its partner, the
 [NC1 (DSTV) Exporter](https://github.com/DraftCraft-DEV/nc1-export-plugin), does the other direction; together they
 give an NC1 → design → NC1 round trip.
 
@@ -116,11 +116,11 @@ Set `version` in `nc1-importer/plugin.json` and `Cargo.toml`, add its section to
 
 ## Credits
 
-Made by DraftCraft Engineering Ventures ({D.E.V.}) for SteelCraft and the steel detailing community.
+Made by DraftCraft Engineering Ventures ({D.E.V.}) for SteelCraft (by D.E.V.) and the steel detailing community.
 Real NC1 files for testing were shared by SteelTech Ben ([@Steeltech-ben](https://github.com/Steeltech-ben))
 of the SteelCraft team. Those files are customer work: they are not in this repository.
 
-SolidCraft is the name of the SolidCraft project; this plugin uses it only to say what the plugin is for.
+SolidCraft is Tangency Labs' project and name; this plugin uses it only to say what the plugin is for.
 
 ## Licence
 

@@ -5,7 +5,7 @@ Licensed under the MIT License or the Apache License 2.0, at your option (LICENS
 This repository contains third-party material:
 
 wit/plugin.wit
-  The SolidCraft plugin interface, copied unchanged from SolidCraft v0.54.1
+  The SolidCraft plugin interface, copied unchanged from SolidCraft v0.54.1 by Tangency Labs
   (https://github.com/tangency-labs/solidcraft, crates/craft-plugin/wit/plugin.wit).
   Licensed under the MIT License or the Apache License 2.0. Its MIT notice:
 

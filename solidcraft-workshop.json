@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "nc1-importer",
+  "name": "NC1 (DSTV) Importer",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.54.0",
+  "summary": "Opens DSTV NC files (.nc1, .nc) as editable steel plates: outline, cut-outs, holes, slots and thickness.",
+  "description": "README.md",
+  "category": "importers",
+  "tags": ["dstv", "nc1", "steel", "plates", "fabrication", "cnc"],
+  "permissions": [],
+  "files": [
+    { "asset": "nc1-importer.zip", "role": "package" },
+    { "path": "docs/images/import.gif", "role": "image" },
+    { "path": "docs/images/import-1.png", "role": "image" },
+    { "path": "docs/images/import-2.png", "role": "image" },
+    { "path": "docs/images/import-3.png", "role": "image" },
+    { "path": "docs/images/import-4.png", "role": "image" }
+  ]
+}

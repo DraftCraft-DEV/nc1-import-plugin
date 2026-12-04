@@ -99,6 +99,10 @@ repository):
   angle that turns the run counter-clockwise. The slot runs from the hole's centre by the run, as
   wide as the diameter. Programs often also write a hole of the same diameter in the slot: it is
   already cut, and the report says so.
+- **Bevels:** the values after an edge's radius are its weld preparation, in pairs: an angle, then
+  the land under it. Some programs write tiny angles on every edge. The **Square small bevels**
+  option (off by default) takes an edge whose angles are all 5° or less as square and reports it
+  apart (`nc1.edge-bevel-small`), so only real weld preparation is reported as `nc1.edge-bevel`.
 
 What the design does not say the way the file did is in the **import report**:
 
@@ -108,6 +112,7 @@ What the design does not say the way the file did is in the **import report**:
 | `nc1.hole-extra` | degraded | holes with a depth or other extra values are cut as through holes |
 | `nc1.arc-straight` | degraded | an arc whose corners are further apart than its diameter is drawn straight |
 | `nc1.edge-bevel` | dropped | edges with weld preparation (values after the radius) are cut square |
+| `nc1.edge-bevel-small` | info | with **Square small bevels** on: edges whose bevel angles are all 5° or less, taken as square |
 | `nc1.hole-flange` | dropped | holes on a flange face (`u`, `o`) have no place on a plate |
 | `nc1.hole-outside` | dropped | holes not wholly inside the plate |
 | `nc1.hole-mark` | dropped | punch marks (diameter 0) |

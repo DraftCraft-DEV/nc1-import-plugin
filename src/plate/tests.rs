@@ -182,3 +182,16 @@ fn the_extent_follows_an_arc_to_its_far_point() {
     let (w, h) = plate_extent(&plate.outline);
     assert!((w - 150.0).abs() < 1e-9 && (h - 100.0).abs() < 1e-9, "{w} {h}");
 }
+
+/// Edges with tiny bevel angles: reported as bevels by default, taken as square with the option.
+#[test]
+fn small_bevels_are_square_only_when_asked() {
+    let p = part(&format!("{HEAD}AK\n v 0 0 0 0.5 2 0.5 2\n v 100 0 0 3 0\n v 100 100 0 30 2\n v 0 100\nEN\n"));
+    let plain = Plate::new(&p, None).expect("plate");
+    assert!(plain.losses.iter().any(|l| l.code == "nc1.edge-bevel" && l.subject == "3 edge(s)"));
+    assert!(!plain.losses.iter().any(|l| l.code == "nc1.edge-bevel-small"));
+    let squared = Plate::new_with(&p, None, Some(5.0)).expect("plate");
+    assert!(squared.losses.iter().any(|l| l.code == "nc1.edge-bevel" && l.subject == "1 edge(s)"));
+    assert!(squared.losses.iter().any(|l| l.code == "nc1.edge-bevel-small" && l.subject == "2 edge(s)"));
+    assert!((squared.area() - plain.area()).abs() < 1e-9);
+}

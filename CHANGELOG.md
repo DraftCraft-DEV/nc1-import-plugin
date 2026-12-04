@@ -9,4 +9,5 @@
 - Reads the header one field to a line, so profile names with spaces and empty fields keep every field in place.
 - Finds the plate's thickness whichever header fields the program that wrote the file put it in.
 - Keeps the header and the markings as design properties, so the NC1 Exporter can write them back.
+- A Square small bevels option, off by default, takes edges whose bevel angles are all 5° or less as square and reports them apart from real weld preparation.
 - Reports what the plate does not show the way the file did (weld preparation, punch marks, flange holes and more), with a code for each.

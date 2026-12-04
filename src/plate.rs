@@ -205,6 +205,12 @@ fn loss(severity: Severity, title: &'static str, subject: impl Into<String>, mes
 impl Plate {
     /// Works out the plate. `thickness` is the user's own, which replaces the header's.
     pub fn new(part: &Nc1Part, thickness: Option<f64>) -> Result<Plate, Refusal> {
+        Plate::new_with(part, thickness, None)
+    }
+
+    /// Works out the plate. `small_bevel` (degrees), when given, takes an edge whose bevel angles
+    /// are all no steeper than it as a square edge: some programs write tiny angles on every edge.
+    pub fn new_with(part: &Nc1Part, thickness: Option<f64>, small_bevel: Option<f64>) -> Result<Plate, Refusal> {
         let h = &part.header;
         let code = h.code.trim().to_ascii_uppercase();
         if !(code.is_empty() || matches!(code.as_str(), "B" | "BL" | "PL" | "FL")) {
@@ -266,7 +272,29 @@ impl Plate {
         // Radii the arc cannot be drawn with (corners further apart than the diameter): drawn straight.
         let mut bad_arcs = 0usize;
         bad_arcs += bad_radii(&outline);
-        let bevels = contours().filter(|p| p.rest.iter().any(|n| n.value.abs() > 1e-9)).count();
+        let any_bevel = |p: &&Nc1Point| p.rest.iter().any(|n| n.value.abs() > 1e-9);
+        // The bevel fields come in pairs: an angle, then the land (blunting) under it.
+        let steep = |p: &&Nc1Point, limit: f64| p.rest.iter().step_by(2).any(|n| n.value.abs() > limit);
+        let (bevels, small) = match small_bevel {
+            Some(limit) => {
+                let all = contours().filter(any_bevel).count();
+                let real = contours().filter(|p| steep(p, limit)).count();
+                (real, all.saturating_sub(real))
+            }
+            None => (contours().filter(any_bevel).count(), 0),
+        };
+        if small > 0 {
+            losses.push(loss(
+                Severity::Info,
+                "Small edge bevels taken as square",
+                format!("{small} edge(s)"),
+                format!(
+                    "Edges whose bevel angles are all {} degrees or less were taken as square, as the import option asks.",
+                    small_bevel.unwrap_or(0.0)
+                ),
+                "nc1.edge-bevel-small",
+            ));
+        }
         if bevels > 0 {
             losses.push(loss(
                 Severity::Dropped,

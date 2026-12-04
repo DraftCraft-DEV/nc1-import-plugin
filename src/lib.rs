@@ -57,11 +57,16 @@ mod guest {
 pub mod nc1;
 pub mod plate;
 
+/// The bevel angle (degrees) at or under which `square_small_bevels` takes an edge as square.
+pub const SMALL_BEVEL_DEGREES: f64 = 5.0;
+
 /// What the user can set when opening a file.
 #[derive(Default, Debug)]
 pub struct Options {
     /// The plate's thickness in mm, instead of the header's.
     pub thickness: Option<f64>,
+    /// Take edges whose bevel angles are all this many degrees or less as square (off by default).
+    pub small_bevel: Option<f64>,
 }
 
 impl Options {
@@ -79,7 +84,12 @@ impl Options {
                     .ok_or("thickness must be a number of mm, more than 0 and at most 500")?,
             ),
         };
-        Ok(Options { thickness })
+        let small_bevel = match value.get("square_small_bevels") {
+            None | Some(serde_json::Value::Null) | Some(serde_json::Value::Bool(false)) => None,
+            Some(serde_json::Value::Bool(true)) => Some(SMALL_BEVEL_DEGREES),
+            Some(_) => return Err("square_small_bevels must be true or false".into()),
+        };
+        Ok(Options { thickness, small_bevel })
     }
 }
 
@@ -93,7 +103,7 @@ pub struct Converted {
 /// the file has no piece mark.
 pub fn convert(bytes: &[u8], file_name: &str, options: &Options) -> Result<Converted, String> {
     let part = nc1::read_nc1_bytes(bytes)?;
-    let plate = plate::Plate::new(&part, options.thickness)?;
+    let plate = plate::Plate::new_with(&part, options.thickness, options.small_bevel)?;
     let stem = std::path::Path::new(file_name).file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
     let name = [part.header.piece.trim(), stem.trim()].into_iter().find(|n| !n.is_empty()).unwrap_or("Plate").chars().take(200).collect::<String>();
     Ok(Converted { design: plate.design(&part, &name).to_string(), report: plate::report(&plate, &part).to_string() })

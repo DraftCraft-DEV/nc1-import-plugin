@@ -32,6 +32,12 @@
               "minimum": 0.1,
               "maximum": 500,
               "unit": "mm"
+            },
+            "square_small_bevels": {
+              "type": "boolean",
+              "title": "Square small bevels",
+              "description": "Take edges whose bevel angles are all 5 degrees or less as square, and report them apart from real weld preparation.",
+              "default": false
             }
           }
         }

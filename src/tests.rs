@@ -83,3 +83,11 @@ fn a_file_with_no_outline_uses_the_headers_rectangle_and_says_so() {
     let r: serde_json::Value = serde_json::from_str(&done.report).expect("report");
     assert!(r["items"].as_array().expect("items").iter().any(|i| i["code"] == "nc1.no-outline"));
 }
+
+#[test]
+fn the_small_bevel_option_is_off_unless_asked() {
+    assert_eq!(Options::parse("{}").expect("parses").small_bevel, None);
+    assert_eq!(Options::parse(r#"{"square_small_bevels":false}"#).expect("parses").small_bevel, None);
+    assert_eq!(Options::parse(r#"{"square_small_bevels":true}"#).expect("parses").small_bevel, Some(SMALL_BEVEL_DEGREES));
+    assert!(Options::parse(r#"{"square_small_bevels":5}"#).is_err());
+}

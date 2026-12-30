@@ -7,7 +7,7 @@ plasma or oxy-fuel cutters read: one plate or one rolled profile with its holes,
 markings, as a detailing program writes it.
 
 This is a plugin for [SolidCraft](https://github.com/tangency-labs/solidcraft) by Tangency Labs, the open-source
-parametric CAD app. It is made by [DraftCraft Engineering Ventures {D.E.V.}](https://github.com/DraftCraft-DEV) and is not
+parametric CAD app. It is made by [Design Engineering Ventures {D.E.V.}](https://github.com/DraftCraft-DEV) and is not
 part of SolidCraft or made by Tangency Labs. Its partner, the
 [NC1 (DSTV) Exporter](https://github.com/DraftCraft-DEV/nc1-export-plugin), does the other direction; together they
 give an NC1 → design → NC1 round trip.
@@ -134,7 +134,7 @@ holes, slots, cut-outs, thickness, grade, profile and header sizes. The plugins'
 (`nc1-importer/tests`, and the partner's) are made-up plates, not copies of any file.
 
 The real files were shared for testing by SteelTech Ben ([@Steeltech-ben](https://github.com/Steeltech-ben))
-of the SteelCraft team at DraftCraft Engineering Ventures, and by DraftCraft Engineering Ventures; they
+of the SteelCraft team at Design Engineering Ventures, and by Design Engineering Ventures; they
 are customer work and stay private.
 
 ## Build and test
@@ -164,7 +164,7 @@ Set `version` in `nc1-importer/plugin.json` and `Cargo.toml`, add its section to
 
 ## Credits
 
-Made by DraftCraft Engineering Ventures ({D.E.V.}) for SteelCraft (by D.E.V.) and the steel detailing community.
+Made by Design Engineering Ventures ({D.E.V.}) for SteelCraft (by D.E.V.) and the steel detailing community.
 Real NC1 files for testing were shared by SteelTech Ben ([@Steeltech-ben](https://github.com/Steeltech-ben))
 of the SteelCraft team. Those files are customer work: they are not in this repository.
 
@@ -172,14 +172,14 @@ SolidCraft is Tangency Labs' project and name; this plugin uses it only to say w
 
 ## Licence
 
-Copyright (c) 2026 DraftCraft Engineering Ventures {D.E.V.} and contributors.
+Copyright (c) 2026 Design Engineering Ventures {D.E.V.} and contributors.
 
 Licensed under either of
 
 - the Apache License, Version 2.0 ([`LICENSE-APACHE`](LICENSE-APACHE) or <https://www.apache.org/licenses/LICENSE-2.0>), or
 - the MIT License ([`LICENSE-MIT`](LICENSE-MIT) or <https://opensource.org/licenses/MIT>),
 
-at your option, the same terms as SolidCraft and every DraftCraft Engineering Ventures project.
+at your option, the same terms as SolidCraft and every Design Engineering Ventures project.
 
 Unless you explicitly state otherwise, any contribution you intentionally submit for inclusion in this
 work, as defined in the Apache-2.0 licence, shall be dual licensed as above, without any additional

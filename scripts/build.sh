@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 DraftCraft Engineering Ventures {D.E.V.} and contributors.
+# Copyright (c) 2026 Design Engineering Ventures {D.E.V.} and contributors.
 # SPDX-License-Identifier: MIT OR Apache-2.0
 # Builds the plugin's component and its installable package, target/nc1-importer.zip.
 # Needs Rust with the wasm32-unknown-unknown target, wasm-tools and zip.
